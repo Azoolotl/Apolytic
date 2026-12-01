@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "cataclysmic_relics",
+  "version": "${version}",
+  "name": "Cataclysmic Relics",
+  "description": "Three admin-only relics capable of catastrophic, server-authoritative world alteration.",
+  "authors": ["Azoolotl"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.cataclysmic.relics.CataclysmicRelicsMod"],
+    "client": ["dev.cataclysmic.relics.CataclysmicRelicsClient"]
+  },
+  "mixins": ["cataclysmic_relics.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
