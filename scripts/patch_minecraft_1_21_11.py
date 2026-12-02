@@ -50,4 +50,12 @@ replace_checked(ROOT / "mixin/ItemEntityMixin.java",
                 "import net.minecraft.entity.damage.DamageTypeTags;",
                 "import net.minecraft.registry.tag.DamageTypeTags;")
 
-print("Applied Minecraft 1.21.11 source compatibility fixes.")
+# CustomPayload.id(String) treats the string as a path in the default minecraft namespace.
+# Use an explicit Identifier so the packet is registered as cataclysmic_relics:impact.
+payload = ROOT / "network/ImpactS2CPayload.java"
+replace_checked(payload, "import net.minecraft.network.RegistryByteBuf;\n",
+                "import net.minecraft.network.RegistryByteBuf;\nimport net.minecraft.util.Identifier;\n")
+replace_checked(payload, 'CustomPayload.id("cataclysmic_relics:impact")',
+                'new Id<>(Identifier.of("cataclysmic_relics", "impact"))')
+
+print("Applied Minecraft 1.21.11 API and payload identifier fixes.")
