@@ -32,6 +32,8 @@ jobs:
           cp -R /tmp/cataclysmic-relics/CataclysmicRelics/src/. src/
       - name: Apply Minecraft 1.21.11 API fixes
         run: python3 scripts/patch_minecraft_1_21_11.py
+      - name: Verify network payload namespace
+        run: grep -F 'new Id<>(Identifier.of("cataclysmic_relics", "impact"))' src/main/java/dev/cataclysmic/relics/network/ImpactS2CPayload.java
       - name: Build remapped Fabric JAR
         run: gradle clean build
       - name: Upload build outputs
